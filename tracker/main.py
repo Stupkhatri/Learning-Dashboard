@@ -1,15 +1,22 @@
 import sqlite3
+import uvicorn
+from pydantic import BaseModel
 from fastapi import FastAPI
 #First database, created database
 db = "study.db"
+class SessionIn(BaseModel):
+    subject: str
+    date: str
+    duration: int
+    note: str  = None
 def initialize_db():
     conn = sqlite3.connect(db) #to store data from study database
     conn.execute("""                       
-                 CREATE TABLE study_table (
+                 CREATE TABLE IF NOT EXISTS study_table (
                      id integer primary key autoincrement,
                      subject text not null,
                      date text not null,
-                     duration integer not null
+                     duration integer not null,
                      note text
                     )
                 """)
@@ -30,9 +37,9 @@ def fetch_dashboard():
 
 #Now editing feature,
 @app.put("/entries/{entry_id}")
-def edit_entry(entry_id: int):
+def edit_entry(entry_id: int, entry: SessionIn):
     conn = sqlite3.connect(db)
-    conn.execute('UPDATE study_table set subject = ?, date = ?, duration = ?, note = ? where id = ?', (study_table.subject, study_table.date, study_table.duration, study_table.note, entry_id))
+    conn.execute('UPDATE study_table set subject = ?, date = ?, duration = ?, note = ? where id = ?', (entry.subject, entry.date, entry.duration, entry.note, entry_id))
     conn.commit()
     conn.close()
     return {"message": "Entry updated"}
@@ -42,7 +49,7 @@ def edit_entry(entry_id: int):
 @app.delete("/entries/{entry_id}")
 def del_entry(entry_id: int):
     conn = sqlite3.connect(db)
-    conn.execute(" DELETE * FROM study_table where id = ?", (entry_id,))
+    conn.execute(" DELETE FROM study_table where id = ?", (entry_id,))
     conn.commit()
     conn.close()
     return {"message": "Entry deleted"}
