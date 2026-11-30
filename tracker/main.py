@@ -25,6 +25,16 @@ def initialize_db():
 initialize_db() #calling the defined function
 app = FastAPI()
 
+#Now adding feature
+@app.post("/entries")
+def add_entry(entry: SessionIn):
+    conn = sqlite3.connect(db)
+    conn.execute("INSERT INTO study_table (subject, date, duration, note) VALUES (?, ?, ?, ?)", (entry.subject, entry.date, entry.duration, entry.note))
+    conn.commit()
+    conn.close()
+    return {"message": "Entry added"}
+#Adding done, cuz added new session to db
+
 #Now view feature
 @app.get("/entries")
 def fetch_dashboard():
