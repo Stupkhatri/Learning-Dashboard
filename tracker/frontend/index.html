@@ -10,6 +10,15 @@
         <p> <ul><li><ls>Progress Overview. <a href="#">Click Here.</a></ls></li> <br>
                 <li>Add, update, and delete your study session. <a href="#">Click Here.</a></ls></li>
         </ul><p>
+        <form>
+            <form action="/entries" method="get">
+                <input type="text" id="subject-name" placeholder="Subject Name">
+                <input type="date" id="date" placeholder="Date">
+                <input type="number" id="duration" placeholder="Duration (minutes)">
+                <input type="text" id="note" placeholder="note">
+         <button type="submit">Log your session</button>
+        </form>
     </main>
+<script src="script.js"></script>
 </body>
 </html>
