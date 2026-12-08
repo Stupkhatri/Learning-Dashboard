@@ -7,17 +7,50 @@
     <main>
         <h1>Learning Progress <br> Dashboard</h1>
         <h3>Track Your Progress</h3>
-        <p> <ul><li><ls>Progress Overview. <a href="#">Click Here.</a></ls></li> <br>
-                <li>Add, update, and delete your study session. <a href="#">Click Here.</a></ls></li>
+        <p> <ul><li><ls>Progress Overview. <a href="#dashboard-metrics">Click Here.</a></ls></li> <br>
+                <li>Add, update, and delete your study session. <a href="#study-table">Click Here.</a></ls></li>
         </ul><p>
-        <form>
-            <form action="/entries" method="get">
-                <input type="text" id="subject-name" placeholder="Subject Name">
-                <input type="date" id="date" placeholder="Date">
-                <input type="number" id="duration" placeholder="Duration (minutes)">
-                <input type="text" id="note" placeholder="note">
-         <button type="submit">Log your session</button>
+        <form action="/entries" method="get">
+            <div class="form-group">
+                <label for="subject-name">Subject Name:</label>
+                    <input type="text" id="subject-name" placeholder="Subject Name" required> <br> <br>
+                <label for="date">Date:</label>
+                    <input type="date" id="date" placeholder="Date" required> <br> <br>
+                <label for="duration">Duration:</label>
+                    <input type="number" id="duration" placeholder="Duration" required> <br> <br>
+                <label for="note">Note:</label>
+                    <input type="text" id="note" placeholder="note"> <br> <br>
+            </div>
+            <button type="submit">Log your session</button>
         </form>
+        <!-- Table for managing entries -->
+        <table id="study-table" class="study-table">
+            <tr>
+                <th>Subject</th>
+                <th>Date</th>
+                <th>Duration</th>
+                <th>Note</th>
+            </tr>
+        </table>
+        <!-- #Dashboard metrics -->
+        <div id="dashboard-metrics" class="metrics">
+            <p>Here are your learning metrics:</p>
+            <!-- #total hours -->
+            <!-- #weekly totals -->
+            <!-- #subject breakdown -->
+        </div>
+        <!-- #Study data chart -->
+
+
+        <!-- #Filter section later -->
+        <label for="subject-filter">Subject</label>
+        <select id="subject-filter">
+            <option value="All">All</option>
+            <option value="Math">Math</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="English">English</option>
+        </select>
     </main>
 <script src="script.js"></script>
 </body>
