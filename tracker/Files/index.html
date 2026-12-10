@@ -10,8 +10,10 @@
         <p> <ul><li><ls>Progress Overview. <a href="#dashboard-metrics">Click Here.</a></ls></li> <br>
                 <li>Add, update, and delete your study session. <a href="#study-table">Click Here.</a></ls></li>
         </ul><p>
-        <form action="/entries" method="get">
-            <div class="form-group">
+
+
+
+        <form id="session-form" action="/entries">
                 <label for="subject-name">Subject Name:</label>
                     <input type="text" id="subject-name" placeholder="Subject Name" required> <br> <br>
                 <label for="date">Date:</label>
@@ -20,9 +22,12 @@
                     <input type="number" id="duration" placeholder="Duration" required> <br> <br>
                 <label for="note">Note:</label>
                     <input type="text" id="note" placeholder="note"> <br> <br>
-            </div>
-            <button type="submit">Log your session</button>
+            <button type="submit">Submit</button>
         </form>
+
+
+
+    
         <!-- Table for managing entries -->
         <table id="study-table" class="study-table">
             <tr>
