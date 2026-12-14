@@ -2,17 +2,18 @@
 <html>
 <head>
 	<title>Learning Dashboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <main>
         <h1>Learning Progress <br> Dashboard</h1>
         <h3>Track Your Progress</h3>
-        <p> <ul><li><ls>Progress Overview. <a href="#dashboard-metrics">Click Here.</a></ls></li> <br>
+        <p> <ul>
+            <li><ls>Progress Overview. <a href="#dashboard-metrics">Click Here.</a></ls></li> <br>
                 <li>Add, update, and delete your study session. <a href="#study-table">Click Here.</a></ls></li>
         </ul><p>
 
-
-
+        <h2>Enter Session info</h2>   
         <form id="session-form" action="/entries">
                 <label for="subject-name">Subject Name:</label>
                     <input type="text" id="subject-name" placeholder="Subject Name" required> <br> <br>
@@ -26,17 +27,18 @@
         </form>
 
 
-
+        <h2>Sessions Table</h2>
     
         <!-- Table for managing entries -->
         <table id="study-table" class="study-table">
-            <tr>
-                <th>Subject</th>
-                <th>Date</th>
-                <th>Duration</th>
-                <th>Note</th>
-            </tr>
+                <tr>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Duration</th>
+                    <th>Note</th>
+                </tr>
         </table>
+<h2>Dashboard Metrics</h2>
         <!-- #Dashboard metrics -->
         <div id="dashboard-metrics" class="metrics">
             <p>Here are your learning metrics:</p>
@@ -46,7 +48,7 @@
         </div>
         <!-- #Study data chart -->
 
-
+<h2>Filter out by subject</h2>
         <!-- #Filter section later -->
         <label for="subject-filter">Subject</label>
         <select id="subject-filter">

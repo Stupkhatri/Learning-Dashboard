@@ -1,4 +1,9 @@
-.study-table {
-  border-color:black;
-  border-radius: 5px;
+.study-table, tr, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+    text-align:center;
+}
+table {
+    width: 40%;
+    height: 40%;
 }
