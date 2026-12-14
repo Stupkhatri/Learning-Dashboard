@@ -12,8 +12,11 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/entries", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
-    body: JSON.stringify(studydata)
+    body: JSON.stringify(studydata),
     });
     console.log("status:", response.status);
     console.log(await response.json());
+
+const table = document.getElementById("study-table");
+
 });
