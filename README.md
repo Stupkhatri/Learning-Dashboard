@@ -2,8 +2,8 @@
 
 A __trackable__ study environment for best study results. Use it at your own peferences.
 ## FEATURES
-1. Currently you can log sessions
-   (viewing them, edit and delete existing logged session will be added soon)
+1. Currently you can log and view logged sessions
+   (edit and delete existing logged session will be added soon)
 
 
 **Tech stack used**
