@@ -2,7 +2,6 @@ const form = document.getElementById("session-form");
 const table = document.getElementById("study-table");
 
 async function loadEntries() {
-    console.log("loading...");
     const response = await fetch("/entries");
     const entries = await response.json();
 
